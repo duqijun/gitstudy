@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书列表 - 图书借阅系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            background-color: #2563eb;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 15px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .search-bar button {
+            padding: 10px 24px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .book-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .book-table th,
+        .book-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .book-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .book-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .book-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stock-available {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .stock-unavailable {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .borrow-btn {
+            padding: 6px 16px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .borrow-btn:hover:not(:disabled) {
+            background-color: #1d4ed8;
+        }
+
+        .borrow-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .empty-tip {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+
+        .pagination button {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination .active {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>图书借阅系统</h1>
+        <div class="nav">
+            <a href="首页.html">首页</a>
+            <a href="浏览列表.html">借阅列表</a>
+            <a href="work.html">个人主页</a>
+            <a href="logout" style="color: #ff9a9a;">退出登录</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="page-title">全部图书</h2>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="搜索书名或作者...">
+            <button onclick="searchBooks()">搜索</button>
+        </div>
+
+        <div id="bookList">
+            <div class="loading">加载中...</div>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <script>
+        let allBooks = [];
+        let currentPage = 1;
+        const pageSize = 10;
+
+        function loadBooks() {
+            console.log('开始加载图书...');
+            fetch('allBooks', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                console.log('响应状态:', response.status);
+                if (!response.ok) {
+                    throw new Error('网络响应不是 OK');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('获取到图书数据:', data);
+                if (data.success) {
+                    allBooks = data.books;
+                    renderBooks();
+                }
+            })
+            .catch(error => {
+                console.error('加载失败:', error);
+                document.getElementById('bookList').innerHTML = '<div class="empty-tip">加载失败，请稍后重试</div>';
+            });
+        }
+
+        function renderBooks() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const filteredBooks = allBooks.filter(book => 
+                book.name.toLowerCase().includes(searchText) || 
+                book.author.toLowerCase().includes(searchText)
+            );
+
+            const totalPages = Math.ceil(filteredBooks.length / pageSize);
+            const start = (currentPage - 1) * pageSize;
+            const end = Math.min(start + pageSize, filteredBooks.length);
+            const displayBooks = filteredBooks.slice(start, end);
+
+            if (displayBooks.length === 0) {
+                document.getElementById('bookList').innerHTML = '<div class="empty-tip">没有找到匹配的图书</div>';
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            let html = `
+                <table class="book-table">
+                    <thead>
+                        <tr>
+                            <th>书名</th>
+                            <th>作者</th>
+                            <th>剩余数量</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            displayBooks.forEach(book => {
+                const stockClass = book.stock > 0 ? 'stock-available' : 'stock-unavailable';
+                const stockText = book.stock > 0 ? `${book.stock} 本` : '该书没有余量';
+                const canBorrow = book.stock > 0;
+
+                html += `
+                    <tr>
+                        <td>${book.name}</td>
+                        <td>${book.author || '-'}</td>
+                        <td class="${stockClass}">${stockText}</td>
+                        <td>
+                            <button class="borrow-btn" id="borrow-btn-${book.id}" ${!canBorrow ? 'disabled' : ''} 
+                                    onclick="borrowBook(${book.id}, this)">
+                                ${canBorrow ? '借阅' : '已售罄'}
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('bookList').innerHTML = html;
+
+            renderPagination(totalPages);
+            
+            // 渲染完成后检查已借阅的书籍
+            checkBorrowedBooks();
+        }
+
+        function renderPagination(totalPages) {
+            if (totalPages <= 1) {
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            html += `<button ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">上一页</button>`;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button ${currentPage === i ? 'class="active"' : ''} onclick="goToPage(${i})">${i}</button>`;
+            }
+            
+            html += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">下一页</button>`;
+            
+            document.getElementById('pagination').innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderBooks();
+        }
+
+        function searchBooks() {
+            currentPage = 1;
+            renderBooks();
+        }
+
+        function checkBorrowedBooks() {
+            fetch('my-borrows')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.borrows) {
+                        data.borrows.forEach(borrow => {
+                            const btn = document.getElementById('borrow-btn-' + borrow.bookId);
+                            if (btn) {
+                                btn.textContent = '已借阅';
+                                btn.disabled = true;
+                            }
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.log('未登录或获取借阅记录失败');
+                });
+        }
+
+        window.onload = function() {
+            loadBooks();
+        }
+
+        function borrowBook(bookId, btn) {
+            fetch('borrow', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: 'bookId=' + bookId
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    btn.textContent = '已借阅';
+                    btn.disabled = true;
+                    alert('借阅成功！');
+                    // 重新加载图书数据以更新库存
+                    loadBooks();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('借阅失败，请先登录！');
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+
+        loadBooks();
+    </script>
+</body>
+</html>

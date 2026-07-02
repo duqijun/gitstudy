@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>高考加油 - 送给最棒的杜奇蔓</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* 星星背景 */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        /* 顶部装饰 */
+        .top-decor {
+            text-align: center;
+            font-size: 48px;
+            animation: bounceIn 1s ease-out;
+            margin-bottom: 10px;
+        }
+
+        /* 主标题 */
+        .main-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            animation: bounceIn 1.2s ease-out;
+            margin-bottom: 8px;
+            letter-spacing: 4px;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-size: 16px;
+            opacity: 0.9;
+            animation: fadeIn 1.5s ease-out;
+            margin-bottom: 30px;
+        }
+
+        /* 倒计时 */
+        .countdown-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+            animation: slideUp 1s ease-out 0.3s both;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .countdown-label {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+
+        .countdown-days {
+            font-size: 64px;
+            font-weight: 900;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            line-height: 1;
+        }
+
+        .countdown-days span {
+            font-size: 20px;
+            font-weight: normal;
+            opacity: 0.8;
+        }
+
+        .countdown-detail {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-item .num {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .countdown-item .unit {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* 寄语卡片 */
+        .message-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            animation: slideUp 1s ease-out both;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: "\201C";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-size: 80px;
+            opacity: 0.1;
+            font-family: Georgia, serif;
+        }
+
+        .message-card:nth-child(2) { animation-delay: 0.4s; }
+        .message-card:nth-child(3) { animation-delay: 0.6s; }
+        .message-card:nth-child(4) { animation-delay: 0.8s; }
+        .message-card:nth-child(5) { animation-delay: 1.0s; }
+
+        .card-emoji {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            font-size: 16px;
+            line-height: 1.8;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .card-from {
+            text-align: right;
+            margin-top: 12px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        /* 加油按钮 */
+        .cheer-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            cursor: pointer;
+            animation: slideUp 1s ease-out 1.2s both;
+            box-shadow: 0 8px 30px rgba(245,87,108,0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cheer-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 15px rgba(245,87,108,0.4);
+        }
+
+        /* 烟花效果 */
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .firework-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: firework-burst 1s ease-out forwards;
+        }
+
+        @keyframes firework-burst {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+        }
+
+        /* 飘落效果 */
+        .falling-item {
+            position: fixed;
+            top: -40px;
+            font-size: 24px;
+            z-index: 50;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* 动画 */
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 12px;
+            opacity: 0.5;
+            animation: fadeIn 2s ease-out 1.5s both;
+        }
+
+        /* 弹窗 */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            animation: bounceIn 0.5s ease-out;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .modal-emoji {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .modal-text {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .modal-sub {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 音乐按钮 */
+        .music-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.3s;
+        }
+
+        .music-btn.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+    <div class="top-decor">🎓</div>
+    <div class="main-title">高考加油</div>
+    <div class="sub-title">致最可爱的杜奇蔓</div>
+
+    <!-- 倒计时 -->
+    <div class="countdown-box">
+        <div class="countdown-label">距离 2026 高考还有</div>
+        <div class="countdown-days" id="days">0 <span>天</span></div>
+        <div class="countdown-detail">
+            <div class="countdown-item">
+                <div class="num" id="hours">0</div>
+                <div class="unit">时</div>
+            </div>
+            <div class="countdown-item">
+                <div class="num" id="minutes">0</div>
+                <div class="unit">分</div>
+            </div>
+            <div class="countdown-item">
+                <div class="num" id="seconds">0</div>
+                <div class="unit">秒</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 寄语卡片 -->
+    <div class="message-card">
+        <div class="card-emoji">🌟</div>
+        <div class="card-text">
+            你一直都很优秀，所有的努力都不会白费。相信自己，你就是最闪亮的那颗星！
+        </div>
+      
+    </div>
+
+    <div class="message-card">
+        <div class="card-emoji">💪</div>
+        <div class="card-text">
+            熬过的每一个深夜，刷过的每一道题，都会变成你考场上的底气。再坚持一下，胜利就在前方！
+        </div>
+
+    </div>
+
+    <div class="message-card">
+        <div class="card-emoji">🌈</div>
+        <div class="card-text">
+            累了就歇一歇，哭一场也没关系。但别忘了，雨后总会有彩虹，而你值得所有美好！
+        </div>
+
+    </div>
+
+    <div class="message-card">
+        <div class="card-emoji">🎯</div>
+        <div class="card-text">
+            不必和别人比，做最好的自己就够了。你的每一分进步，我都看在眼里，为你骄傲！
+        </div>
+
+    </div>
+
+    <div class="message-card">
+        <div class="card-emoji">🏆</div>
+        <div class="card-text">
+            乘风破浪展雄才，折桂蟾宫看今朝 
+    </div>
+
+    <!-- 加油按钮 -->
+    <button class="cheer-btn" id="cheerBtn">加油</button>
+
+    <div class="footer">愿你金榜题名</div>
+</div>
+
+<!-- 弹窗 -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-content">
+        <div class="modal-emoji">🎉</div>
+        <div class="modal-text">你最棒！<br>高考必胜！</div>
+        <div class="modal-sub">你一定能考上理想的大学！</div>
+        <button class="modal-close" id="modalClose">收到！</button>
+    </div>
+</div>
+
+<script>
+    // 生成星星背景
+    (function() {
+        var starsEl = document.getElementById('stars');
+        for (var i = 0; i < 50; i++) {
+            var star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+            starsEl.appendChild(star);
+        }
+    })();
+
+    // 高考倒计时 - 2026年6月7日
+    (function() {
+        var gaokaoDate = new Date('2026-06-07T09:00:00+08:00');
+
+        function updateCountdown() {
+            var now = new Date();
+            var diff = gaokaoDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').innerHTML = '0 <span>天</span>';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+                return;
+            }
+
+            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerHTML = days + ' <span>天</span>';
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    })();
+
+    // 加油按钮 - 烟花 + 飘落效果
+    var cheerBtn = document.getElementById('cheerBtn');
+    var modal = document.getElementById('modal');
+    var modalClose = document.getElementById('modalClose');
+    var clickCount = 0;
+
+    var cheerTexts = ['加油！', '冲鸭！', '你最棒！', '必胜！', '金榜题名！', '逢考必过！', '超常发挥！', '稳住！'];
+    var cheerEmojis = ['🎉', '🎊', '⭐', '🌟', '💫', '✨', '🎈', '🔥', '💪', '❤️', '🎯', '🏆'];
+
+    cheerBtn.addEventListener('click', function(e) {
+        clickCount++;
+
+        // 创建烟花
+        createFirework(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+
+        // 创建飘落效果
+        for (var i = 0; i < 8; i++) {
+            setTimeout(function() {
+                createFallingItem();
+            }, i * 100);
+        }
+
+        // 第3次点击弹出弹窗
+        if (clickCount === 3) {
+            setTimeout(function() {
+                modal.classList.add('active');
+            }, 500);
+        }
+    });
+
+    modalClose.addEventListener('click', function() {
+        modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+
+    function createFirework(x, y) {
+        var colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bd6', '#ff9f43', '#a29bfe'];
+        var container = document.createElement('div');
+        container.className = 'firework';
+        container.style.left = x + 'px';
+        container.style.top = y + 'px';
+
+        for (var i = 0; i < 20; i++) {
+            var particle = document.createElement('div');
+            particle.className = 'firework-particle';
+            var angle = (Math.PI * 2 / 20) * i;
+            var distance = 60 + Math.random() * 60;
+            particle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+            particle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            container.appendChild(particle);
+        }
+
+        document.body.appendChild(container);
+        setTimeout(function() { container.remove(); }, 1200);
+    }
+
+    function createFallingItem() {
+        var item = document.createElement('div');
+        item.className = 'falling-item';
+        item.style.left = Math.random() * 100 + 'vw';
+        item.style.animationDuration = (2 + Math.random() * 3) + 's';
+
+        if (Math.random() > 0.5) {
+            item.textContent = cheerEmojis[Math.floor(Math.random() * cheerEmojis.length)];
+        } else {
+            item.textContent = cheerTexts[Math.floor(Math.random() * cheerTexts.length)];
+            item.style.fontSize = '16px';
+            item.style.fontWeight = 'bold';
+            item.style.color = '#fff';
+            item.style.textShadow = '0 1px 3px rgba(0,0,0,0.3)';
+        }
+
+        document.body.appendChild(item);
+        setTimeout(function() { item.remove(); }, 5000);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>个人界面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: blue;
+            border-bottom: 1px solid;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px
+        }
+        .font_line
+        {
+            font-size: 20px;
+            gap: 20px;
+            display: flex;
+            position: absolute;
+            right: 20px;
+        }
+        .nov_line_alive
+        {
+            color: lightskyblue;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nov_line
+        {
+            color: white;
+            text-decoration: none;
+        }
+        .nov_line:hover
+        {
+            color: lightskyblue;
+            font-weight: bold;
+        }
+        .c1{
+            width: 120px;
+            height: 120px;
+            border-radius:50%;
+            overflow: hidden;
+            position:relative;
+            margin-bottom: 15px;
+            border: 3px solid white;
+        }
+        .c2{
+            width: 150px;
+            height: 150px;
+        }
+        #d1{
+            position:relative;
+            margin-left: 180px;
+            margin-top: -125px;
+            font-size: 17px;
+        }
+        #d2{
+            position: relative;
+            margin-left: 180px;
+            margin-top: 20px;
+        }
+        #d4{
+            font-weight: bolder;
+            background-color: pink;
+        }
+        #d5{
+            font-size: 25px;
+            font-family: 华文彩云;
+            color:red;
+
+        }
+        #d6{
+            font-weight: bold;
+        }
+        #d7{
+            font-weight: bold;
+            color:blue;
+        }
+        #d8{
+            font-weight: bolder;
+            color: red;
+        }
+        #d10{
+            font-weight: bolder;
+            background-color: pink;
+        }
+        #d11{
+            font-size: 25px;
+            font-family: 华文彩云;
+            color:red;
+        }
+        .c3{
+            background-color: greenyellow;
+            border-radius: 15px;
+            padding: 10px;
+        }
+        .background{
+            background-image: url("个人主页背景.jpg");
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px auto;
+            width: 900px;
+            height: 150px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 已借阅书籍样式 */
+        .borrow-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .borrow-item {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.2s;
+        }
+        .borrow-item:hover {
+            transform: translateY(-3px);
+        }
+        .borrow-item img {
+            width: 50px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .borrow-item-info {
+            flex: 1;
+        }
+        .borrow-item-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .borrow-item-time {
+            font-size: 12px;
+            color: #999;
+        }
+        .return-btn {
+            padding: 6px 12px;
+            background: #ff6b6b;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .return-btn:hover {
+            background: #ff5252;
+        }
+        .empty-tip {
+            color: #999;
+            font-style: italic;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<form>
+    <div class="header">
+    <div class="logo">图书借阅系统</div>
+    <div class="font_line">
+        <a href="首页.html" class="nov_line">首页</a >
+        <a href="浏览列表.html" class="nov_line">借阅列表</a >
+        <a href="work.html" class="nov_line_alive">个人主页</a >
+        <a href="logout" class="nov_line" style="color: #ff6b6b;">退出登录</a >
+    </div>
+    </div>
+    <div class="background">
+<div class="c1"><img src="头像.jpg" class="c2"></div>
+<div id="d1">
+    <span style="font-weight: bolder">用户名 : <span id="userName">加载中...</span> </span>
+    <span style="font-weight: bolder"> 账号 : <span id="userUsername">加载中...</span></span>
+</div>
+
+<div id="d2">
+    性别:<span id="userGender">-</span> |
+    年龄:<span id="userAge">-</span>岁 |
+    生日:<span id="userBirthday">-</span>
+</div>
+    </div>
+<br>
+    <div style="background-color:bisque;border-radius: 12px;box-shadow: 0 3px 10px rgba(0,0,0,0.1); ">
+<span id="d4">个人签名:</span>
+<span id="d5">
+    读书破万卷,下笔如有神!<br>
+</span>
+    <br>
+    <span id="d10">名人签名:</span>
+    <span id="d11">为中华之崛起为读书!<br>
+</span>
+        </div>
+<br>
+    <h2>借阅书籍</h2>
+<div style="background-color: lightgreen;border-radius: 20px;padding: 10px" >
+    <div id="d6">借阅图书: <span id="borrowCount">0</span> 本</div>
+    <div>
+        <h3 style="color: #2c3e50; margin: 10px 0;">正在借阅:</h3>
+        <div id="borrowList" class="borrow-list">
+            <div class="empty-tip">正在加载借阅数据...</div>
+        </div>
+    </div>
+    <div id="d7">借阅完成: <span id="returnCount">0</span> 本</div>
+    <div id="d8">推荐阅读:</div>
+    <div class="c3">
+        <h3>《被讨厌的勇气》—— 岸见一郎、古贺史健—— "决定我们自身的不是过去的经历，而是我们赋予经历的意义。"</h3>
+        <h3>《长安的荔枝》—— 马伯庸——"祷以恒切，愿以喜乐；苦以坚忍，必有所得。" </h3>
+        <h3>《蛤蟆先生去看心理医生》—— 罗伯特・戴博德——"必须完成的事情，唯有靠自己才能完成。" </h3>
+        <h3>《置身事内：中国政府与经济发展》—— 兰小欢——"不能脱离政府来谈经济，是理解中国经济的基本出发点。"</h3>
+        <h3>《长安十二时辰》—— 马伯庸——"天下熙熙，皆为利来；天下攘攘，皆为利往。可这'利'字旁边，也立着一把刀啊！" </h3>
+    </div>
+    </div>
+    <br>
+</form>
+
+<script>
+    // 加载用户信息
+    function loadUserInfo() {
+        fetch('user-info')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('userName').textContent = data.name || '未知';
+                    document.getElementById('userUsername').textContent = data.username || '未知';
+                    document.getElementById('userGender').textContent = data.gender || '未知';
+                    document.getElementById('userAge').textContent = data.age || '-';
+                    document.getElementById('userBirthday').textContent = data.birthday || '未知';
+                } else {
+                    document.getElementById('userName').textContent = '请登录';
+                    document.getElementById('userUsername').textContent = '-';
+                    document.getElementById('userGender').textContent = '-';
+                    document.getElementById('userAge').textContent = '-';
+                    document.getElementById('userBirthday').textContent = '-';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+
+    // 加载已借阅书籍
+    function loadBorrows() {
+        fetch('my-borrows')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('borrowCount').textContent = data.count;
+                    const borrowList = document.getElementById('borrowList');
+
+                    if (data.borrows && data.borrows.length > 0) {
+                        let html = '';
+                        data.borrows.forEach(borrow => {
+                            const time = new Date(borrow.borrowTime).toLocaleString('zh-CN');
+                            html += `
+                                <div class="borrow-item">
+                                    <img src="${borrow.bookImage || '默认书籍.jpg'}" alt="${borrow.bookName}">
+                                    <div class="borrow-item-info">
+                                        <div class="borrow-item-title">《${borrow.bookName}》</div>
+                                        <div class="borrow-item-time">借阅时间: ${time}</div>
+                                    </div>
+                                    <button class="return-btn" onclick="returnBook(${borrow.bookId}, this)">归还</button>
+                                </div>
+                            `;
+                        });
+                        borrowList.innerHTML = html;
+                    } else {
+                        borrowList.innerHTML = '<div class="empty-tip">暂无借阅记录，快去借阅吧！</div>';
+                    }
+                } else {
+                    document.getElementById('borrowList').innerHTML = '<div class="empty-tip">请先登录查看借阅记录</div>';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('borrowList').innerHTML = '<div class="empty-tip">加载失败，请刷新重试</div>';
+            });
+    }
+
+    // 归还图书
+    function returnBook(bookId, btn) {
+        if (!confirm('确定要归还这本书吗？')) {
+            return;
+        }
+        
+        btn.disabled = true;
+        btn.textContent = '处理中...';
+
+        fetch('return', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'bookId=' + bookId
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('归还成功！');
+                loadBorrows();
+            } else {
+                alert(data.message);
+                btn.disabled = false;
+                btn.textContent = '归还';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('归还失败，请重试！');
+            btn.disabled = false;
+            btn.textContent = '归还';
+        });
+    }
+
+    // 页面加载时获取用户信息和借阅数据
+    window.onload = function() {
+        loadUserInfo();
+        loadBorrows();
+    };
+</script>
+
+</body>
+</html>

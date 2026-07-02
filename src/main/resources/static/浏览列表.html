@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>图书介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-image: url("img.png");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+        .header {
+            background-color: blue;
+            border-bottom: 1px solid;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 10px
+        }
+        .font_line
+        {
+            font-size: 20px;
+            gap: 20px;
+            display: flex;
+            position: absolute;
+            right: 20px;
+        }
+        .nov_line_alive
+        {
+            color: lightskyblue;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nov_line
+        {
+            color: white;
+            text-decoration: none;
+        }
+        .nov_line:hover
+        {
+            color: lightskyblue;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px 30px;
+            border-radius: 6px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .books-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: row;
+            min-height: 250px;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-image-container {
+            flex: 0 0 200px;
+            overflow: hidden;
+        }
+
+        .book-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .book-card:hover .book-image {
+            transform: scale(1.05);
+        }
+
+        .book-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .book-title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .book-author {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .book-info {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 15px;
+        }
+
+        .book-description {
+            color: #555;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        .book-stock {
+            color: #27ae60;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .book-stock.out-of-stock {
+            color: #e74c3c;
+        }
+
+        .borrow-btn {
+            position: absolute;
+            right: 25px;
+            bottom: 25px;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .borrow-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .borrow-btn:active {
+            transform: scale(0.95);
+        }
+
+        .borrow-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .borrow-btn.borrowed {
+            background: #4caf50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px 0;
+            color: #7f8c8d;
+            border-top: 1px solid #ddd;
+        }
+
+        @media (max-width: 768px) {
+            .book-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .book-image-container {
+                flex: 0 0 250px;
+            }
+
+            .borrow-btn {
+                position: static;
+                margin-top: 15px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .book-image-container {
+                flex: 0 0 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="logo">图书借阅系统</div>
+    <div class="font_line">
+        <a href="首页.html" class="nov_line">首页</a>
+        <a href="浏览列表.html" class="nov_line_alive">借阅列表</a>
+        <a href="work.html" class="nov_line">个人主页</a>
+        <a href="logout" class="nov_line" style="color: #ff6b6b;">退出登录</a>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <h1>精选图书推荐</h1>
+        <p class="subtitle">探索文学世界的精彩</p>
+    </header>
+
+    <div class="books-container" id="booksContainer">
+        <div class="book-card">
+            <div class="book-image-container">
+                <img src="百年孤独.jpg" alt="百年孤独" class="book-image">
+            </div>
+            <div class="book-content">
+                <h2 class="book-title">百年孤独</h2>
+                <p class="book-author">作者：加西亚·马尔克斯</p>
+                <p class="book-info">出版时间：1967年 | 出版社：南美出版社</p>
+                <div class="book-stock" id="stock-1">库存加载中...</div>
+                <p class="book-description">
+                    《百年孤独》是哥伦比亚作家加西亚·马尔克斯的代表作，也是拉丁美洲魔幻现实主义文学的代表作。小说描述了布恩迪亚家族七代人的传奇故事，以及加勒比海沿岸小镇马孔多的百年兴衰，反映了拉丁美洲一个世纪以来风云变幻的历史。
+                </p>
+                <button class="borrow-btn" id="btn-1" onclick="borrowBook(1, this)">借阅</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-image-container">
+                <img src="活着.jpg" alt="活着" class="book-image">
+            </div>
+            <div class="book-content">
+                <h2 class="book-title">活着</h2>
+                <p class="book-author">作者：余华</p>
+                <p class="book-info">出版时间：1993年 | 出版社：作家出版社</p>
+                <div class="book-stock" id="stock-2">库存加载中...</div>
+                <p class="book-description">
+                    《活着》是中国当代作家余华的代表作之一，讲述了一个人历尽世间沧桑和磨难的一生，亦将中国大半个世纪的社会变迁凝缩其间。小说以普通、平实的故事情节讲述了在急剧变革的时代中福贵的不幸遭遇和坎坷命运，在冷静的笔触中展现了生命的意义和存在的价值。
+                </p>
+                <button class="borrow-btn" id="btn-2" onclick="borrowBook(2, this)">借阅</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-image-container">
+                <img src="哈利波特.jpg" alt="哈利波特" class="book-image">
+            </div>
+            <div class="book-content">
+                <h2 class="book-title">哈利波特</h2>
+                <p class="book-author">作者：J.K. 罗琳</p>
+                <p class="book-info">出版时间：1997年 | 出版社：布鲁姆斯伯里出版社</p>
+                <div class="book-stock" id="stock-3">库存加载中...</div>
+                <p class="book-description">
+                    《哈利・波特》是英国作家 J.K. 罗琳创作的奇幻文学系列，核心是少年哈利・波特的魔法冒险与成长故事。哈利・波特自幼失去父母，在姨父家过着压抑生活，直到霍格沃茨的来信改变他的人生。在魔法学校，他不仅掌握魔法技能，还结识了生死与共的伙伴。面对伏地魔的复活与反扑，哈利带领伙伴们跨越重重难关，揭露隐藏的真相，最终在大决战中战胜伏地魔，用正义与爱守护了魔法世界的光明。
+                </p>
+                <button class="borrow-btn" id="btn-3" onclick="borrowBook(3, this)">借阅</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-image-container">
+                <img src="平凡的世界.jpg" alt="平凡的世界" class="book-image">
+            </div>
+            <div class="book-content">
+                <h2 class="book-title">平凡的世界</h2>
+                <p class="book-author">作者：路遥</p>
+                <p class="book-info">出版时间：1986年 | 出版社：中国文联出版公司</p>
+                <div class="book-stock" id="stock-4">库存加载中...</div>
+                <p class="book-description">
+                    《平凡的世界》是路遥的百万字现实主义长篇，以 1975-1985 年为背景，聚焦陕北双水村孙少安、孙少平兄弟。少安扎根乡土办砖厂，少平离乡务工寻理想，他们在时代变迁中面对贫困、挫折与情感纠葛，以奋斗坚守尊严，全景展现城乡变革，传递对生活的热爱，获第三届茅盾文学奖。
+                </p>
+                <button class="borrow-btn" id="btn-4" onclick="borrowBook(4, this)">借阅</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-image-container">
+                <img src="朝花夕拾.jpg" alt="朝花夕拾" class="book-image">
+            </div>
+            <div class="book-content">
+                <h2 class="book-title">朝花夕拾</h2>
+                <p class="book-author">作者：鲁迅</p>
+                <p class="book-info">出版时间：1928年 | 出版社：北京未名社</p>
+                <div class="book-stock" id="stock-5">库存加载中...</div>
+                <p class="book-description">
+                    《朝花夕拾》是鲁迅唯一回忆性散文集，收录 10 篇散文。它以温情笔触追忆鲁迅从幼年到青年的生活：百草园的嬉戏、三味书屋的读书时光，还有留学日本时与藤野先生的交往，既藏童年趣事，也暗含对封建礼教与旧社会的批判，文字平实却意深，是了解鲁迅的经典之作。
+                </p>
+                <button class="borrow-btn" id="btn-5" onclick="borrowBook(5, this)">借阅</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <div class="book-image-container">
+                <img src="小王子.jpg" alt="小王子" class="book-image">
+            </div>
+            <div class="book-content">
+                <h2 class="book-title">小王子</h2>
+                <p class="book-author">作者：安托万·德·圣-埃克苏佩里</p>
+                <p class="book-info">出版时间：1943年 | 出版社：Reynal & Hitchcock</p>
+                <div class="book-stock" id="stock-6">库存加载中...</div>
+                <p class="book-description">
+                    《小王子》是法国作家安托万·德·圣-埃克苏佩里于1942年写成的著名儿童文学短篇小说。本书的主人公是来自外星球的小王子。书中以一位飞行员作为故事叙述者，讲述了小王子从自己星球出发前往地球的过程中，所经历的各种历险。作者以小王子的孩子式的眼光，透视出成人的空虚、盲目和愚妄。
+                </p>
+                <button class="borrow-btn" id="btn-6" onclick="borrowBook(6, this)">借阅</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <button onclick="window.location.href='图书列表.html'" 
+                    style="padding: 12px 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 30px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+                查看更多图书
+            </button>
+            <p style="color: #7f8c8d; margin-top: 10px; font-size: 14px;">共 100 本图书可供借阅</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 借阅图书
+    function borrowBook(bookId, btn) {
+        fetch('borrow', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'bookId=' + bookId
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                btn.textContent = '已借阅';
+                btn.classList.add('borrowed');
+                btn.disabled = true;
+                alert('借阅成功！');
+                // 更新库存显示
+                const stockEl = document.getElementById('stock-' + bookId);
+                if (stockEl) {
+                    const currentStock = parseInt(stockEl.textContent.match(/\d+/));
+                    if (!isNaN(currentStock) && currentStock > 0) {
+                        const newStock = currentStock - 1;
+                        if (newStock > 0) {
+                            stockEl.textContent = '库存: ' + newStock + ' 本';
+                        } else {
+                            stockEl.textContent = '已借完';
+                            stockEl.classList.add('out-of-stock');
+                        }
+                    }
+                }
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('借阅失败，请先登录！');
+        });
+    }
+
+    // 加载图书库存数据
+    function loadBookStocks() {
+        fetch('allBooks')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.books) {
+                    data.books.forEach(book => {
+                        const stockEl = document.getElementById('stock-' + book.id);
+                        const btnEl = document.getElementById('btn-' + book.id);
+                        
+                        if (stockEl) {
+                            if (book.stock > 0) {
+                                stockEl.textContent = '库存: ' + book.stock + ' 本';
+                                stockEl.classList.remove('out-of-stock');
+                            } else {
+                                stockEl.textContent = '已借完';
+                                stockEl.classList.add('out-of-stock');
+                            }
+                        }
+                        
+                        if (btnEl && book.stock <= 0) {
+                            btnEl.textContent = '已借完';
+                            btnEl.disabled = true;
+                        }
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('加载库存失败:', error);
+            });
+    }
+
+    // 页面加载时检查已借阅的书籍
+    window.onload = function() {
+        // 先加载库存数据
+        loadBookStocks();
+        
+        // 再检查已借阅的书籍
+        fetch('my-borrows')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.borrows) {
+                    data.borrows.forEach(borrow => {
+                        const buttons = document.querySelectorAll('.borrow-btn');
+                        buttons.forEach(btn => {
+                            const onclick = btn.getAttribute('onclick');
+                            if (onclick && onclick.includes('borrowBook(' + borrow.bookId)) {
+                                btn.textContent = '已借阅';
+                                btn.classList.add('borrowed');
+                                btn.disabled = true;
+                            }
+                        });
+                    });
+                }
+            })
+            .catch(error => {
+                console.log('用户未登录或加载失败');
+            });
+    };
+</script>
+
+</body>
+</html>

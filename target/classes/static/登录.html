@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书馆系统</title>
+    <style>
+        * {
+            margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+
+        body {
+            min-height:100vh;
+            padding:20px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background-image: url("img.png");
+            background-size:cover;
+            position:relative;
+        }
+
+
+        .box {
+            width:100%;
+            max-width:360px;
+            background:white;
+            border-radius:8px;
+            box-shadow:0 3px 15px rgba(0,0,0,0.15);
+            position:relative;
+            z-index:10;
+            transition: background-color 0.3s;
+        }
+
+        .title {
+            background:#165DFF;
+            color:white;
+            padding:20px;
+            text-align:center;
+            border-radius:8px 8px 0 0;
+        }
+
+        .title h1 { font-size:22px; margin-bottom:5px; }
+        .title p { font-size:14px; opacity:0.9; }
+
+        .form { padding:20px; }
+        .form-group { margin-bottom:15px; }
+        .form-group label {
+            display:block;
+            margin-bottom:5px;
+            font-size:14px;
+            color:#333;
+        }
+
+        .form-control {
+            width:100%;
+            padding:10px;
+            border:1px solid #ddd;
+            border-radius:4px;
+            font-size:15px;
+        }
+
+        .form-control:focus {
+            outline:none;
+            border-color:#165DFF;
+        }
+
+        .input-group { position:relative; }
+        .input-group .form-control { padding-left:35px; }
+        .input-group .icon {
+            position:absolute;
+            left:10px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#888;
+        }
+
+        .toggle-pwd {
+            position:absolute;
+            right:10px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#888;
+            background:none;
+            border:none;
+            cursor:pointer;
+        }
+
+        .options {
+            display:flex;
+            justify-content:space-between;
+            margin:15px 0;
+            font-size:13px;
+        }
+
+        .options a { color:#165DFF; text-decoration:none; }
+
+        .btn {
+            width:100%;
+            padding:10px;
+            background:#165DFF;
+            color:white;
+            border:none;
+            border-radius:4px;
+            font-size:16px;
+            cursor:pointer;
+            transition:background 0.2s;
+        }
+
+        .btn:hover { background:#0E4CD1; }
+
+        .toggle {
+            text-align:center;
+            margin-top:15px;
+            font-size:13px;
+        }
+
+        .toggle-btn {
+            color:#165DFF;
+            background:none;
+            border:none;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        #register-form { display:none; }
+
+        .email-hint {
+            font-size: 12px;
+            margin-top: 3px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div id="main-box" class="box">
+    <div class="title">
+        <h1>图书馆系统</h1>
+        <p id="form-desc">用户登录</p>
+    </div>
+
+    <div class="form">
+        <!-- 登录表单 已对接后端 -->
+        <form id="login-form" action="login" method="post">
+            <div class="form-group">
+                <label>账号</label>
+                <div class="input-group">
+                    <span class="icon"><i class="fa fa-user"></i></span>
+                    <input type="text" name="username" class="form-control" placeholder="输入账号"
+                           onfocus="changeColor('grey')" onblur="changeColor('white')" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>密码</label>
+                <div class="input-group">
+                    <span class="icon"><i class="fa fa-lock"></i></span>
+                    <input type="password" name="password" id="login-pwd" class="form-control" placeholder="输入密码"
+                           onfocus="changeColor('grey')" onblur="changeColor('white')" required>
+                    <button type="button" class="toggle-pwd" onclick="togglePwd('login-pwd', this)">
+                        <i class="fa fa-eye-slash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox" onchange="changeColor('grey')"> 记住我</label>
+                <a href="#" onmouseover="changeColor('grey')" onmouseout="changeColor('white')">忘记密码?</a>
+            </div>
+            <button type="submit" class="btn" onclick="changeColor('red')">登录</button>
+        </form>
+
+        <!-- 注册表单 已对接后端 -->
+        <form id="register-form" action="register" method="post">
+            <div class="form-group">
+                <label>姓名</label>
+                <input type="text" name="name" class="form-control" placeholder="输入姓名"
+                       onfocus="changeColor('grey')" onblur="changeColor('white')" required>
+            </div>
+
+            <div class="form-group">
+                <label>账号</label>
+                <input type="text" name="username" class="form-control" placeholder="设置账号"
+                       onfocus="changeColor('grey')" onblur="changeColor('white')" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">邮箱：</label>
+                <input id="email" name="email" type="text" class="form-control" onchange="check()"
+                       onfocus="changeColor('grey')" onblur="changeColor('white')" placeholder="输入邮箱" required>
+                <span class="email-hint"></span>
+            </div>
+
+            <div class="form-group">
+                <label>性别</label>
+                <select name="gender" class="form-control" required>
+                    <option value="">请选择性别</option>
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>出生日期</label>
+                <input type="date" name="birthDate" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>密码</label>
+                <div class="input-group">
+                    <input type="password" name="password" id="reg-pwd" class="form-control" placeholder="设置密码"
+                           onfocus="changeColor('grey')" onblur="changeColor('white')" required>
+                    <button type="button" class="toggle-pwd" onclick="togglePwd('reg-pwd', this)">
+                        <i class="fa fa-eye-slash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" onclick="changeColor('grey')">注册</button>
+        </form>
+
+        <div class="toggle">
+            <span id="toggle-text">还没有账号?</span>
+            <button class="toggle-btn" onclick="toggleForm()"
+                    onmouseover="changeColor('grey')" onmouseout="changeColor('white')">注册</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 容器背景颜色变化函数
+    const mainBox = document.getElementById('main-box');
+    function changeColor(color) {
+        mainBox.style.backgroundColor = color;
+    }
+
+    // 邮箱验证功能
+    let email = document.getElementById("email");
+    const regex = /^[a-z0-9]+@[a-zA-Z0-9]+\.[com]+[\.cn]*$/i;
+    let msg = document.querySelector(".email-hint");
+
+    function check() {
+        let eText = email.value;
+        if(regex.test(eText)){
+            msg.style.color = "green";
+            msg.innerText = "邮箱可以正常使用";
+        }else{
+            msg.style.color = "red";
+            msg.innerText = "邮箱格式不正确";
+        }
+    }
+
+    // 切换密码可见性
+    function togglePwd(id, btn) {
+        const pwd = document.getElementById(id);
+        const icon = btn.querySelector('i');
+        pwd.type = pwd.type === 'password' ? 'text' : 'password';
+        icon.classList.toggle('fa-eye');
+        icon.classList.toggle('fa-eye-slash');
+    }
+
+    // 切换表单
+    let isLogin = true;
+    function toggleForm() {
+        isLogin = !isLogin;
+        document.getElementById('login-form').style.display = isLogin ? 'block' : 'none';
+        document.getElementById('register-form').style.display = isLogin ? 'none' : 'block';
+        document.getElementById('form-desc').textContent = isLogin ? '用户登录' : '账号注册';
+        document.getElementById('toggle-text').textContent = isLogin ? '还没有账号?' : '已有账号?';
+        document.querySelector('.toggle-btn').textContent = isLogin ? '注册' : '登录';
+    }
+</script>
+</body>
+</html>
